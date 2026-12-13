@@ -1,29 +1,218 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
-    background-color: #060913;
-    color: #f8fafc;
+    background-color: #0d1117;
+    color: #e6edf3;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.5rem;
   }
 
   body {
-    background-color: #060913;
-    color: #f8fafc;
+    background-color: #0d1117;
+    color: #e6edf3;
     overflow-x: hidden;
   }
 
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #388bfd;
     outline-offset: 2px;
   }
+
+  /* Subtle dark scrollbars for independent dashboard panes */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30363d #0d1117;
+  }
+}
+
+@keyframes etc2-border-trace {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes etc2-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes etc2-shimmer-sweep {
+  0%,
+  70% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  95% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes etc2-node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.etc2-trace-path {
+  stroke-dasharray: 84 236;
+  animation: etc2-border-trace 5.5s linear infinite;
+}
+
+.etc2-orbit-ring {
+  transform-origin: center;
+  animation: etc2-orbit-spin 14s linear infinite;
+}
+
+.etc2-shimmer-bar {
+  animation: etc2-shimmer-sweep 6.5s ease-in-out infinite;
+}
+
+.etc2-node-dot {
+  animation: etc2-node-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes intake-confirm-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes intake-frame-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.012);
+  }
+}
+
+@keyframes intake-sweep-line {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%) skewX(-18deg);
+  }
+  30% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(135%) skewX(-18deg);
+  }
+}
+
+@keyframes intake-check-circle {
+  0% {
+    stroke-dashoffset: 63;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes intake-check-mark {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes intake-check-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  25% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.intake-confirm-enter {
+  animation: intake-confirm-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intake-confirm-stagger-1 {
+  animation: intake-confirm-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.intake-confirm-stagger-2 {
+  animation: intake-confirm-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.intake-frame-flash {
+  animation: intake-frame-flash 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intake-sweep-line {
+  animation: intake-sweep-line 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intake-check-circle {
+  stroke-dasharray: 63;
+  stroke-dashoffset: 0;
+  animation: intake-check-circle 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intake-check-mark {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: intake-check-mark 240ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
+.intake-check-ring-pulse {
+  transform-origin: center;
+  animation: intake-check-ring-pulse 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -33,6 +222,7 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

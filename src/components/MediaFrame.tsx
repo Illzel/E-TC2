@@ -23,16 +23,16 @@ export function MediaFrame({
       <div
         role="img"
         aria-label={alt}
-        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0d1324] via-[#091020] to-[#060913] p-6 text-center ${aspectClass} ${className}`}
+        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#16161a] via-[#111113] to-[#0c0c0e] p-6 text-center ${aspectClass} ${className}`}
       >
-        <Monitor className="mb-3 h-8 w-8 text-cyan-400" aria-hidden="true" />
-        <span className="text-sm font-medium text-slate-300">{fallbackLabel}</span>
+        <Monitor className="mb-3 h-8 w-8 text-[#00ff66]" aria-hidden="true" />
+        <span className="font-mono text-xs font-medium text-[#f2f2f2]/60">{fallbackLabel}</span>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#0a1020] ${aspectClass} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#0c0c0e] ${aspectClass} ${className}`}>
       <img
         src={src}
         alt={alt}

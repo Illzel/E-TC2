@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'john203995@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Validation Blueprints (Synced Verbatim with firebase-blueprint.json) ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.role is string && data.role == 'client'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDispatchTicket(data) {
+      return data.keys().hasAll([
+          'userId', 'ticketCode', 'division', 'fullName', 'email',
+          'trackSummary', 'projectDetails', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'ticketCode', 'division', 'fullName', 'email', 'phone',
+          'trackSummary', 'projectDetails', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.ticketCode is string && data.ticketCode.size() >= 12 && data.ticketCode.size() <= 32
+        && data.ticketCode.matches('^ETC2-[A-Z]{3}-[0-9]{6}$')
+        && data.division is string && data.division in ['remote', 'repair', 'creator', 'ai']
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && data.trackSummary is string && data.trackSummary.size() >= 1 && data.trackSummary.size() <= 500
+        && data.projectDetails is string && data.projectDetails.size() >= 1 && data.projectDetails.size() <= 2000
+        && data.status is string && data.status in ['submitted', 'in_review', 'resolved']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['userId', 'role', 'text', 'divisionContext', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'role', 'text', 'model', 'divisionContext', 'createdAt'])
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.role is string && data.role in ['user', 'model']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 8000
+        && (!('model' in data) || (data.model is string && data.model.size() <= 64))
+        && data.divisionContext is string && data.divisionContext in ['remote', 'repair', 'creator', 'ai']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDeskStatus(data) {
+      return data.keys().hasAll(['mode', 'updatedAt'])
+        && data.keys().hasOnly(['mode', 'statusNote', 'updatedAt'])
+        && data.mode is string && data.mode in ['auto', 'live', 'offline']
+        && (!('statusNote' in data) || (data.statusNote is string && data.statusNote.size() <= 200))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidScheduledCallback(data) {
+      return data.keys().hasAll([
+          'userId', 'callbackCode', 'division', 'fullName', 'phone',
+          'preferredDate', 'preferredWindow', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'callbackCode', 'division', 'fullName', 'phone', 'email',
+          'preferredDate', 'preferredWindow', 'notes', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.callbackCode is string && data.callbackCode.size() >= 12 && data.callbackCode.size() <= 32
+        && data.callbackCode.matches('^ETC2-CBK-[0-9]{6}$')
+        && data.division is string && data.division in ['remote', 'repair', 'creator', 'ai']
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 40
+        && (!('email' in data) || (data.email is string && data.email.size() <= 254))
+        && data.preferredDate is string && data.preferredDate.size() == 10
+        && data.preferredDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.preferredWindow is string && data.preferredWindow.size() >= 1 && data.preferredWindow.size() <= 80
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && data.status is string && data.status in ['scheduled', 'completed', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /deskStatus/{statusId} (Public Non-PII Desk Status, Admin Write Only) ---
+    match /deskStatus/{statusId} {
+      allow get: if isValidId(statusId) && statusId == 'secretary';
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && isValidId(statusId)
+        && statusId == 'secretary'
+        && isValidDeskStatus(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(statusId)
+        && statusId == 'secretary'
+        && isValidDeskStatus(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Admin updates live/offline secretary status mode or optional note
+          incoming().diff(existing()).affectedKeys().hasOnly(['mode', 'statusNote', 'updatedAt'])
+        );
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /users/{userId} (PII Isolated, Owner Only) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync profile display metadata from Google Sign-In
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'email', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/tickets/{ticketId} ---
+      match /tickets/{ticketId} {
+        allow get: if isValidId(userId) && isValidId(ticketId) && isOwner(userId) && existing().userId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isValidDispatchTicket(incoming())
+          && incoming().userId == userId
+          && incoming().status == 'submitted'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && isValidDispatchTicket(incoming())
+          && existing().userId == userId
+          && existing().status != 'resolved'
+          && incoming().userId == existing().userId
+          && incoming().ticketCode == existing().ticketCode
+          && incoming().division == existing().division
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId)
+          && (
+            // Action: Client marks open ticket as resolved (terminal state)
+            (incoming().status == 'resolved' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          );
+
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(ticketId)
+          && existing().userId == userId
+          && parentUserExists(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/chatMessages/{messageId} ---
+      match /chatMessages/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && isOwner(userId) && existing().userId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(messageId)
+          && isValidChatMessage(incoming())
+          && incoming().userId == userId
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+
+        // Chat messages are append-only history; edits are prohibited
+        allow update: if false;
+
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(messageId)
+          && existing().userId == userId
+          && parentUserExists(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/callbacks/{callbackId} ---
+      match /callbacks/{callbackId} {
+        allow get: if isValidId(userId) && isValidId(callbackId) && isOwner(userId) && existing().userId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(callbackId)
+          && isValidScheduledCallback(incoming())
+          && incoming().userId == userId
+          && incoming().status == 'scheduled'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(callbackId)
+          && isValidScheduledCallback(incoming())
+          && existing().userId == userId
+          && existing().status == 'scheduled'
+          && incoming().userId == existing().userId
+          && incoming().callbackCode == existing().callbackCode
+          && incoming().division == existing().division
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId)
+          && (
+            // Action: Client cancels or completes scheduled callback (terminal states)
+            (incoming().status in ['completed', 'cancelled']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          );
+
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(callbackId)
+          && existing().userId == userId
+          && parentUserExists(userId);
+      }
+    }
+  }
+}

@@ -5,6 +5,9 @@ export interface SiteConfig {
   readonly shortBrand: string;
   readonly serviceAreas: string;
   readonly supportEmail: string;
+  readonly secretaryPhoneDisplay: string;
+  readonly secretaryPhoneHref: string;
+  readonly secretaryDeskLabel: string;
   readonly instantSupportRoomUrl: string;
   readonly bookingUrl: string;
   readonly formspreeEndpoint: string;
@@ -16,6 +19,9 @@ export const SITE_CONFIG: SiteConfig = {
   shortBrand: 'E=TC²',
   serviceAreas: 'Tuscaloosa & Holt, Alabama • Nationwide Remote & Mail-In',
   supportEmail: 'john203995@gmail.com',
+  secretaryPhoneDisplay: '(205) 454-5481',
+  secretaryPhoneHref: 'tel:+12054545481',
+  secretaryDeskLabel: 'Live Phone Walkthrough & Appointment Desk',
   instantSupportRoomUrl: 'https://meet.jit.si/ETC2-Live-Support-Desk',
   bookingUrl: '',
   formspreeEndpoint: '',
@@ -24,6 +30,8 @@ export const SITE_CONFIG: SiteConfig = {
 
 export interface DivisionMeta {
   readonly id: DivisionId;
+  readonly code: string;
+  readonly railCode: string;
   readonly number: string;
   readonly shortLabel: string;
   readonly tabLabel: string;
@@ -33,6 +41,7 @@ export interface DivisionMeta {
   readonly summary: string;
   readonly capabilities: readonly string[];
   readonly accentHex: string;
+  readonly tagClass: string;
   readonly borderHoverClass: string;
   readonly textAccentClass: string;
   readonly activeTabClass: string;
@@ -43,6 +52,8 @@ export interface DivisionMeta {
 export const DIVISIONS: readonly DivisionMeta[] = [
   {
     id: 'remote',
+    code: 'DIV_01',
+    railCode: 'RS',
     number: 'Division 01',
     shortLabel: 'Remote Support',
     tabLabel: 'Remote Support',
@@ -57,17 +68,20 @@ export const DIVISIONS: readonly DivisionMeta[] = [
       'Email, Microsoft 365 & account recovery',
       'Home/office Wi-Fi, printer & 1-on-1 guidance',
     ],
-    accentHex: '#06b6d4',
-    borderHoverClass: 'hover:border-cyan-500/60',
-    textAccentClass: 'text-cyan-400',
-    activeTabClass: 'border-cyan-500 bg-cyan-500/15 text-cyan-200',
-    buttonAccentClass: 'bg-cyan-500 text-slate-950 hover:bg-cyan-400',
-    indicatorDotClass: 'bg-cyan-400',
+    accentHex: '#388bfd',
+    tagClass: 'border-[#388bfd] text-[#388bfd]',
+    borderHoverClass: 'hover:border-[#388bfd]/70',
+    textAccentClass: 'text-[#388bfd]',
+    activeTabClass: 'border-[#388bfd] bg-[#388bfd]/15 text-[#e6edf3]',
+    buttonAccentClass: 'bg-[#388bfd] text-[#0d1117] hover:bg-[#58a6ff]',
+    indicatorDotClass: 'bg-[#388bfd]',
   },
   {
     id: 'repair',
+    code: 'DIV_02',
+    railCode: 'HW',
     number: 'Division 02',
-    shortLabel: 'Device Repair',
+    shortLabel: 'Hardware Bench',
     tabLabel: 'Device Repair',
     title: 'Phone & Laptop Hardware Repair',
     subtitle: 'Component-level restoration with transparent part pricing.',
@@ -80,17 +94,20 @@ export const DIVISIONS: readonly DivisionMeta[] = [
       'Thermal paste / liquid metal repasting & fan service',
       'NVMe SSD, RAM upgrades & liquid damage triage',
     ],
-    accentHex: '#6366f1',
-    borderHoverClass: 'hover:border-indigo-500/60',
-    textAccentClass: 'text-indigo-400',
-    activeTabClass: 'border-indigo-500 bg-indigo-500/15 text-indigo-200',
-    buttonAccentClass: 'bg-indigo-500 text-white hover:bg-indigo-400',
-    indicatorDotClass: 'bg-indigo-400',
+    accentHex: '#f78166',
+    tagClass: 'border-[#f78166] text-[#f78166]',
+    borderHoverClass: 'hover:border-[#f78166]/70',
+    textAccentClass: 'text-[#f78166]',
+    activeTabClass: 'border-[#f78166] bg-[#f78166]/15 text-[#e6edf3]',
+    buttonAccentClass: 'bg-[#f78166] text-[#0d1117] hover:bg-[#ffa28b]',
+    indicatorDotClass: 'bg-[#f78166]',
   },
   {
     id: 'creator',
+    code: 'DIV_03',
+    railCode: 'CS',
     number: 'Division 03',
-    shortLabel: 'Creator Shorts',
+    shortLabel: 'Creator Studio',
     tabLabel: 'Creator Shorts/Reels',
     title: 'YouTube Shorts, Reels & TikTok Production',
     subtitle: 'Turn raw footage or long-form streams into retention-engineered clips.',
@@ -103,17 +120,20 @@ export const DIVISIONS: readonly DivisionMeta[] = [
       'Kinetic captions, hook pacing & B-roll cutting',
       'Custom sound design & multi-platform mastering',
     ],
-    accentHex: '#d946ef',
-    borderHoverClass: 'hover:border-fuchsia-500/60',
-    textAccentClass: 'text-fuchsia-400',
-    activeTabClass: 'border-fuchsia-500 bg-fuchsia-500/15 text-fuchsia-200',
-    buttonAccentClass: 'bg-fuchsia-500 text-white hover:bg-fuchsia-400',
-    indicatorDotClass: 'bg-fuchsia-400',
+    accentHex: '#ab7df8',
+    tagClass: 'border-[#ab7df8] text-[#ab7df8]',
+    borderHoverClass: 'hover:border-[#ab7df8]/70',
+    textAccentClass: 'text-[#ab7df8]',
+    activeTabClass: 'border-[#ab7df8] bg-[#ab7df8]/15 text-[#e6edf3]',
+    buttonAccentClass: 'bg-[#ab7df8] text-[#0d1117] hover:bg-[#c297ff]',
+    indicatorDotClass: 'bg-[#ab7df8]',
   },
   {
     id: 'ai',
+    code: 'DIV_04',
+    railCode: 'AI',
     number: 'Division 04',
-    shortLabel: 'AI & Enterprise',
+    shortLabel: 'AI Engineering',
     tabLabel: 'AI Ads & Enterprise',
     title: 'AI Commercials & Corporate AI Implementation',
     subtitle: 'High-converting AI video ads and automated workflows that cut overhead.',
@@ -126,12 +146,13 @@ export const DIVISIONS: readonly DivisionMeta[] = [
       'Internal SOP automation & CRM pipeline routing',
       'Executive team onboarding & governance guardrails',
     ],
-    accentHex: '#10b981',
-    borderHoverClass: 'hover:border-emerald-500/60',
-    textAccentClass: 'text-emerald-400',
-    activeTabClass: 'border-emerald-500 bg-emerald-500/15 text-emerald-200',
-    buttonAccentClass: 'bg-emerald-500 text-slate-950 hover:bg-emerald-400',
-    indicatorDotClass: 'bg-emerald-400',
+    accentHex: '#238636',
+    tagClass: 'border-[#238636] text-[#3fb950]',
+    borderHoverClass: 'hover:border-[#238636]',
+    textAccentClass: 'text-[#3fb950]',
+    activeTabClass: 'border-[#238636] bg-[#238636]/20 text-[#e6edf3]',
+    buttonAccentClass: 'bg-[#238636] text-white hover:bg-[#2ea043]',
+    indicatorDotClass: 'bg-[#3fb950]',
   },
 ];
 

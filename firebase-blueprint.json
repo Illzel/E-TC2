@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated client profile for Einsteinium Technical Configuration (E=TC2) users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google profile avatar URL.",
+          "maxLength": 512
+        },
+        "role": {
+          "type": "string",
+          "description": "Fixed client role; users cannot self-elevate privileges.",
+          "enum": ["client"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "DispatchTicket": {
+      "title": "DispatchTicket",
+      "description": "Persisted service dispatch request submitted by an authenticated user across the 4 E=TC2 divisions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ticketCode": {
+          "type": "string",
+          "description": "Generated E=TC2 division-prefixed ticket identifier.",
+          "minLength": 12,
+          "maxLength": 32,
+          "pattern": "^ETC2-[A-Z]{3}-[0-9]{6}$"
+        },
+        "division": {
+          "type": "string",
+          "description": "Target operational division track.",
+          "enum": ["remote", "repair", "creator", "ai"]
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Client full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Client contact email.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional client phone number.",
+          "maxLength": 40
+        },
+        "trackSummary": {
+          "type": "string",
+          "description": "Formatted track-specific diagnostic options.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "projectDetails": {
+          "type": "string",
+          "description": "Client problem or project scope description.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Ticket lifecycle state; resolved is terminal.",
+          "enum": ["submitted", "in_review", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when ticket was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when ticket was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "ticketCode",
+        "division",
+        "fullName",
+        "email",
+        "trackSummary",
+        "projectDetails",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persisted multi-turn Gemini technical assistant conversation entry for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Speaker role in the Gemini chat thread.",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text.",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "model": {
+          "type": "string",
+          "description": "Optional Gemini model identifier used for assistant replies.",
+          "maxLength": 64
+        },
+        "divisionContext": {
+          "type": "string",
+          "description": "Active division track context when message was recorded.",
+          "enum": ["remote", "repair", "creator", "ai"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was persisted."
+        }
+      },
+      "required": ["userId", "role", "text", "divisionContext", "createdAt"]
+    },
+    "DeskStatus": {
+      "title": "DeskStatus",
+      "description": "Public secretary availability override document for E=TC2 Header System Status indicator. Contains zero client PII; writable only by verified admin.",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "description": "Availability mode: auto follows Mon-Sat 8 AM - 8 PM CT hours; live or offline overrides status globally.",
+          "enum": ["auto", "live", "offline"]
+        },
+        "statusNote": {
+          "type": "string",
+          "description": "Optional brief public desk message (e.g., Back at 2:00 PM CT).",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when secretary desk status was updated."
+        }
+      },
+      "required": ["mode", "updatedAt"]
+    },
+    "ScheduledCallback": {
+      "title": "ScheduledCallback",
+      "description": "Owner-private scheduled callback request submitted when the secretary desk is offline or client prefers a scheduled phone walkthrough.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callbackCode": {
+          "type": "string",
+          "description": "Generated callback reference identifier.",
+          "minLength": 12,
+          "maxLength": 32,
+          "pattern": "^ETC2-CBK-[0-9]{6}$"
+        },
+        "division": {
+          "type": "string",
+          "description": "Service division related to the callback.",
+          "enum": ["remote", "repair", "creator", "ai"]
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Client full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Callback phone number.",
+          "minLength": 7,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional client contact email.",
+          "maxLength": 254
+        },
+        "preferredDate": {
+          "type": "string",
+          "description": "Preferred callback date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "preferredWindow": {
+          "type": "string",
+          "description": "Preferred Central Time callback window.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional summary of what to discuss on the call.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Callback lifecycle state; completed and cancelled are terminal.",
+          "enum": ["scheduled", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when callback was requested."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when callback was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "callbackCode",
+        "division",
+        "fullName",
+        "phone",
+        "preferredDate",
+        "preferredWindow",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/deskStatus/{statusId}": {
+      "schema": { "$ref": "#/entities/DeskStatus" },
+      "description": "Publicly readable secretary desk availability state (/deskStatus/secretary) writable exclusively by verified admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document per authenticated Google user; acts as parent Master Gate for user subcollections."
+    },
+    "/users/{userId}/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/DispatchTicket" },
+      "description": "Owner-private dispatch tickets created via the E=TC2 Dispatcher Intake panel."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-private multi-turn Gemini technical assistant conversation history."
+    },
+    "/users/{userId}/callbacks/{callbackId}": {
+      "schema": { "$ref": "#/entities/ScheduledCallback" },
+      "description": "Owner-private scheduled secretary callback requests submitted when the desk is offline or for later phone walkthroughs."
+    }
+  }
+}

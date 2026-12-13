@@ -8,6 +8,7 @@ import {
   Film,
   Headphones,
   MonitorCheck,
+  PhoneCall,
   Play,
   ShieldCheck,
 } from 'lucide-react';
@@ -62,273 +63,287 @@ export function DivisionsSection({
     CREATOR_VIDEO_SAMPLES[0];
 
   return (
-    <section id="services" className="border-b border-slate-800/80 bg-[#060913] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-cyan-400 sm:text-sm">Core Capabilities</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-50 [text-wrap:balance] sm:text-4xl">
-            Four specialized engineering &amp; media divisions under one roof.
-          </h2>
-          <p className="mt-3 text-base text-slate-300">
-            Select the track that matches your immediate bottleneck—consumer troubleshooting,
-            physical hardware repair, vertical creator output, or corporate AI deployment.
+    <section id="services" className="border-t border-[#30363d] py-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-[11px] tracking-[0.12em] text-[#8b949e] uppercase">
+            Operational Divisions
           </p>
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#e6edf3] uppercase sm:text-3xl">
+            Four Specialized Engineering &amp; Media Units
+          </h2>
         </div>
+        <p className="max-w-md text-xs leading-relaxed text-[#8b949e]">
+          Click any division track to configure the right-hand Dispatcher Intake panel, preview
+          Division 03 commercial reels, or inspect verified Google AI credentials.
+        </p>
+      </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {DIVISIONS.map((division) => {
-            const media = DIVISION_MEDIA[division.id];
+      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        {DIVISIONS.map((division) => {
+          const media = DIVISION_MEDIA[division.id];
 
-            return (
-              <article
-                key={division.id}
-                className={`flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-[#0d1324] transition-colors duration-150 ${division.borderHoverClass}`}
-              >
-                <div>
-                  {division.id === 'creator' ? (
-                    <div className="border-b border-slate-800/80 bg-[#060913]">
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                        <video
-                          key={activeVideo.src}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          aria-label={activeVideo.title}
-                          className="h-full w-full object-contain"
-                        >
-                          <source src={activeVideo.src} type="video/mp4" />
-                        </video>
-                      </div>
-
-                      <div className="border-t border-slate-800/80 bg-[#090f20] px-4 py-3 sm:px-6">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-semibold text-slate-100">
-                              {activeVideo.title}
-                            </p>
-                            <p className="truncate text-[11px] text-slate-400">
-                              {activeVideo.description}
-                            </p>
-                          </div>
-                          <span className="shrink-0 font-mono text-[11px] text-fuchsia-300">
-                            {activeVideo.category}
-                          </span>
-                        </div>
-
-                        <div
-                          role="tablist"
-                          aria-label="Division 03 recent video and commercial previews"
-                          className="mt-3 grid grid-cols-3 gap-2"
-                        >
-                          {CREATOR_VIDEO_SAMPLES.map((sample) => {
-                            const isSelected = sample.id === activeVideo.id;
-                            return (
-                              <button
-                                key={sample.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isSelected}
-                                onClick={() => setSelectedVideoId(sample.id)}
-                                className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
-                                  isSelected
-                                    ? 'border-fuchsia-500 bg-fuchsia-500/15 text-fuchsia-200'
-                                    : 'border-slate-800 bg-[#0d1324] text-slate-300 hover:border-slate-700 hover:text-white'
-                                }`}
-                              >
-                                <Play className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{sample.tabLabel}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
+          return (
+            <article
+              key={division.id}
+              id={`division-${division.id}`}
+              className={`flex flex-col justify-between overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] transition-colors duration-150 ${division.borderHoverClass}`}
+            >
+              <div>
+                {division.id === 'creator' ? (
+                  <div className="border-b border-[#30363d] bg-[#0d1117]">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+                      <video
+                        key={activeVideo.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={activeVideo.title}
+                        className="h-full w-full object-contain"
+                      >
+                        <source src={activeVideo.src} type="video/mp4" />
+                      </video>
                     </div>
-                  ) : media ? (
-                    <div className="relative">
-                      <MediaFrame
-                        src={media.src}
-                        alt={media.alt}
-                        aspectClass="aspect-[16/9]"
-                        fallbackLabel={division.title}
-                      />
+
+                    <div className="border-t border-[#30363d] bg-[#161b22] px-4 py-3 sm:px-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-semibold text-[#e6edf3]">
+                            {activeVideo.title}
+                          </p>
+                          <p className="truncate text-[11px] text-[#8b949e]">
+                            {activeVideo.description}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded border border-[#ab7df8]/50 px-1.5 py-0.5 font-mono text-[10px] text-[#ab7df8] uppercase">
+                          {activeVideo.category}
+                        </span>
+                      </div>
+
                       <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1324] via-transparent to-transparent"
-                      />
-                    </div>
-                  ) : (
-                    <div className="relative flex aspect-[16/9] flex-col justify-between overflow-hidden border-b border-slate-800/80 bg-gradient-to-br from-[#091226] via-[#0a1020] to-[#060913] p-6 sm:p-7">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <MonitorCheck className="h-5 w-5 text-cyan-400" aria-hidden="true" />
-                          <span className="text-sm font-semibold text-slate-100">
-                            Instant Browser Screen-Share Desk
-                          </span>
-                        </div>
-                        <span className="font-mono text-xs text-cyan-300">Zero Install</span>
+                        role="tablist"
+                        aria-label="Division 03 recent video and commercial previews"
+                        className="mt-3 grid grid-cols-3 gap-2"
+                      >
+                        {CREATOR_VIDEO_SAMPLES.map((sample) => {
+                          const isSelected = sample.id === activeVideo.id;
+                          return (
+                            <button
+                              key={sample.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isSelected}
+                              onClick={() => setSelectedVideoId(sample.id)}
+                              className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-md border px-1.5 py-1.5 font-mono text-[10px] font-medium tracking-tight whitespace-nowrap transition-colors ${
+                                isSelected
+                                  ? 'border-[#ab7df8] bg-[#ab7df8]/15 text-[#e6edf3]'
+                                  : 'border-[#30363d] bg-[#0d1117] text-[#8b949e] hover:border-[#8b949e] hover:text-[#e6edf3]'
+                              }`}
+                            >
+                              <Play className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                              <span className="truncate">{sample.tabLabel}</span>
+                            </button>
+                          );
+                        })}
                       </div>
-
-                      <div className="my-auto grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                        <div className="rounded-xl border border-slate-800 bg-[#060913]/85 p-3">
-                          <p className="font-mono text-[11px] font-semibold text-cyan-400 tabular-nums">
-                            01
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-slate-100">
-                            Open Live Link
-                          </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                            Launch directly in Chrome, Edge, or Safari.
-                          </p>
-                        </div>
-                        <div className="rounded-xl border border-slate-800 bg-[#060913]/85 p-3">
-                          <p className="font-mono text-[11px] font-semibold text-cyan-400 tabular-nums">
-                            02
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-slate-100">
-                            Share Screen
-                          </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                            You stay in control while we guide every click.
-                          </p>
-                        </div>
-                        <div className="rounded-xl border border-slate-800 bg-[#060913]/85 p-3">
-                          <p className="font-mono text-[11px] font-semibold text-cyan-400 tabular-nums">
-                            03
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-slate-100">
-                            Verified Fix
-                          </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                            PC, Mac, Wi-Fi, email &amp; printers resolved live.
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-400">
-                        Windows · macOS · iOS / Android Guidance · Encrypted Jitsi Room
-                      </p>
                     </div>
-                  )}
+                  </div>
+                ) : media ? (
+                  <div className="relative border-b border-[#30363d]">
+                    <MediaFrame
+                      src={media.src}
+                      alt={media.alt}
+                      aspectClass="aspect-[16/9]"
+                      fallbackLabel={division.title}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex aspect-[16/9] flex-col justify-between overflow-hidden border-b border-[#30363d] bg-[#0d1117] p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <MonitorCheck className="h-4 w-4 text-[#388bfd]" aria-hidden="true" />
+                        <span className="text-xs font-semibold text-[#e6edf3]">
+                          Instant Browser Screen-Share Desk
+                        </span>
+                      </div>
+                      <span className="rounded border border-[#388bfd]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#388bfd] uppercase">
+                        Zero Install
+                      </span>
+                    </div>
 
-                  <div className="p-6 sm:p-7">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                    <div className="my-auto grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      <div className="rounded-lg border border-[#30363d] bg-[#161b22] p-3">
+                        <p className="font-mono text-[10px] font-bold text-[#388bfd] tabular-nums">
+                          01
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-[#e6edf3]">Open Live Link</p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-[#8b949e]">
+                          Launch in Chrome, Edge, or Safari.
+                        </p>
+                      </div>
+                      <div className="rounded-lg border border-[#30363d] bg-[#161b22] p-3">
+                        <p className="font-mono text-[10px] font-bold text-[#388bfd] tabular-nums">
+                          02
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-[#e6edf3]">Share Screen</p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-[#8b949e]">
+                          Stay in control while we guide every click.
+                        </p>
+                      </div>
+                      <div className="rounded-lg border border-[#30363d] bg-[#161b22] p-3">
+                        <p className="font-mono text-[10px] font-bold text-[#388bfd] tabular-nums">
+                          03
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-[#e6edf3]">Verified Fix</p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-[#8b949e]">
+                          PC, Mac, Wi-Fi, email &amp; printers solved live.
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="font-mono text-[10px] tracking-wider text-[#8b949e] uppercase">
+                      Windows · macOS · Encrypted Jitsi Support Room
+                    </p>
+                  </div>
+                )}
+
+                <div className="p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider ${division.tagClass}`}
+                      >
+                        {division.code}
+                      </span>
                       <DivisionIcon
                         id={division.id}
-                        className={`h-4 w-4 ${division.textAccentClass}`}
+                        className={`h-3.5 w-3.5 ${division.textAccentClass}`}
                       />
-                      <span className={`font-semibold ${division.textAccentClass}`}>
-                        {division.number}
+                      <span className="font-mono text-[11px] text-[#8b949e]">
+                        {division.scopeTag}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{division.scopeTag}</span>
                     </div>
+                  </div>
 
-                    <h3 className="mt-2.5 text-xl font-bold tracking-tight text-slate-50">
-                      {division.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-slate-200">{division.subtitle}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {division.summary}
-                    </p>
+                  <h3 className="mt-3 font-display text-xl font-bold tracking-wide text-[#e6edf3] uppercase">
+                    {division.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-[#e6edf3]/90">{division.subtitle}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#8b949e]">
+                    {division.summary}
+                  </p>
 
-                    <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-slate-800/80 pt-4 sm:grid-cols-2">
-                      {division.capabilities.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-slate-300"
-                        >
-                          <span
-                            className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${division.indicatorDotClass}`}
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <ul className="mt-4 grid grid-cols-1 gap-2 border-t border-[#30363d] pt-4 sm:grid-cols-2">
+                    {division.capabilities.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[#e6edf3]/90"
+                      >
+                        <span
+                          className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${division.indicatorDotClass}`}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                    {division.id === 'ai' && (
-                      <div className="mt-5 border-t border-slate-800/80 pt-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
-                            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span>
-                              Google &amp; Coursera Verified Credentials ({AI_CERTIFICATIONS.length})
-                            </span>
-                          </div>
-                          <span className="text-[11px] text-slate-400">
-                            John Henry Williams · Oct 2026
+                  {division.id === 'ai' && (
+                    <div className="mt-4 border-t border-[#30363d] pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#3fb950]">
+                          <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            Google &amp; Coursera Verified Credentials ({AI_CERTIFICATIONS.length})
                           </span>
                         </div>
-
-                        <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                          {AI_CERTIFICATIONS.map((cert) => (
-                            <button
-                              key={cert.id}
-                              type="button"
-                              onClick={() => onOpenCertifications(cert.id)}
-                              className="group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-[#090f20] px-3 py-2 text-left text-xs transition-colors hover:border-emerald-500/50 hover:text-white"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                <Award
-                                  className="h-3.5 w-3.5 shrink-0 text-emerald-400"
-                                  aria-hidden="true"
-                                />
-                                <span className="truncate font-medium text-slate-200 group-hover:text-white">
-                                  {cert.title.replace(' (8-Course Program)', '')}
-                                </span>
-                              </span>
-                              <span className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums group-hover:text-emerald-300">
-                                Verify
-                              </span>
-                            </button>
-                          ))}
-                        </div>
+                        <span className="font-mono text-[10px] text-[#8b949e]">
+                          John Henry Williams · Oct 2026
+                        </span>
                       </div>
-                    )}
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-3 border-t border-slate-800/80 bg-[#090f20]/70 px-6 py-4 sm:px-7">
-                  {division.id === 'remote' && (
+                      <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {AI_CERTIFICATIONS.map((cert) => (
+                          <button
+                            key={cert.id}
+                            type="button"
+                            onClick={() => onOpenCertifications(cert.id)}
+                            className="group flex cursor-pointer items-center justify-between gap-2 rounded-md border border-[#30363d] bg-[#0d1117] px-2.5 py-2 text-left text-xs transition-colors hover:border-[#238636] hover:text-white"
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              <Award
+                                className="h-3.5 w-3.5 shrink-0 text-[#3fb950]"
+                                aria-hidden="true"
+                              />
+                              <span className="truncate text-[11px] font-medium text-[#e6edf3]">
+                                {cert.title.replace(' (8-Course Program)', '')}
+                              </span>
+                            </span>
+                            <span className="shrink-0 font-mono text-[10px] text-[#8b949e] tabular-nums group-hover:text-[#3fb950]">
+                              Verify
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-[#30363d] bg-[#0d1117]/60 px-5 py-3.5">
+                {division.id === 'remote' && (
+                  <>
                     <a
                       href={SITE_CONFIG.instantSupportRoomUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-300"
+                      className="inline-flex min-h-[38px] items-center gap-2 rounded-md bg-[#388bfd] px-3.5 py-2 font-display text-xs font-medium tracking-wider text-[#0d1117] uppercase transition-colors hover:bg-[#58a6ff]"
                     >
                       Join Live Room
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  )}
-
-                  {division.id === 'ai' && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenCertifications(AI_CERTIFICATIONS[0].id)}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
+                    <a
+                      href={SITE_CONFIG.secretaryPhoneHref}
+                      title="Call our secretary for a live over-the-phone walkthrough or to book an appointment"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-[#238636] bg-[#238636]/15 px-3 py-2 font-mono text-[11px] font-semibold text-[#3fb950] transition-colors hover:bg-[#238636]/25"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                      Verify AI Certifications ({AI_CERTIFICATIONS.length})
-                    </button>
-                  )}
+                      <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Phone Walkthrough · {SITE_CONFIG.secretaryPhoneDisplay}</span>
+                    </a>
+                  </>
+                )}
 
+                {division.id === 'ai' && (
                   <button
                     type="button"
-                    onClick={() => onSelectDivision(division.id)}
-                    className={
-                      division.id === 'remote'
-                        ? 'inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-slate-700 bg-[#0d1324] px-4 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-cyan-500/60 hover:text-white'
-                        : `inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${division.buttonAccentClass}`
-                    }
+                    onClick={() => onOpenCertifications(AI_CERTIFICATIONS[0].id)}
+                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md border border-[#238636] bg-[#238636]/15 px-3.5 py-2 font-mono text-[11px] font-semibold text-[#3fb950] transition-colors hover:bg-[#238636]/25"
                   >
-                    {division.id === 'remote' ? 'Book Session' : `Start ${division.shortLabel}`}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    Verify AI Certifications ({AI_CERTIFICATIONS.length})
                   </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onSelectDivision(division.id)}
+                  className={
+                    division.id === 'remote'
+                      ? 'inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md border border-[#30363d] bg-[#161b22] px-3.5 py-2 font-display text-xs font-medium tracking-wider text-[#e6edf3] uppercase transition-colors hover:border-[#388bfd]'
+                      : `inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md px-3.5 py-2 font-display text-xs font-medium tracking-wider uppercase transition-colors ${division.buttonAccentClass}`
+                  }
+                >
+                  {division.id === 'remote' ? 'Book Session' : `Start ${division.shortLabel}`}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
