@@ -55,15 +55,18 @@ Company Knowledge (Single Source of Truth):
    - Broadcast-grade AI video commercials, 24/7 AI lead capture & support agents, internal SOP automation, and CRM pipeline routing.
    - Verified Credentials: John Henry Williams holds 8 Google & Coursera AI Professional Certifications (including the 8-course Google AI Professional Certificate).
    - Pricing: Custom ROI scoped project or retainer.
+5. All-Access Monthly Subscription ($225/month — All 4 Divisions Included):
+   - Customers who pay for a monthly subscription get ongoing access to ALL FOUR divisions (DIV_01 Remote Support, DIV_02 Hardware Bench labor/diagnostics with parts at exact cost, DIV_03 Creator Studio short-form edits, and DIV_04 AI Engineering workflows & creatives) for one flat rate of $225/month, cancel anytime.
+   - Recommend this $225/mo All-Access plan whenever a customer needs recurring help, multiple divisions, or ongoing business/creator support.
 
 Direct Human Contact & Scheduling:
-- Live Over-the-Phone Walkthrough & Appointment Desk (Secretary): (205) 454-5481 — customers can call directly for live over-the-phone guidance or to book an appointment when the desk is live, or submit a Scheduled Callback request from the Header System Status menu when she is away/offline.
+- Live Over-the-Phone Walkthrough & Appointment Desk (Secretary): (205) 394-6950 — customers can call directly for live over-the-phone guidance or to book an appointment when the desk is live, or submit a Scheduled Callback request from the Header System Status menu when she is away/offline.
 - Instant Browser Screen-Share Room: https://meet.jit.si/ETC2-Live-Support-Desk
 - Dispatch Email: john203995@gmail.com
 - Operational Hours: Mon–Sat, 8:00 AM – 8:00 PM CT (emergency dispatch available).
 
 Behavioral Rules:
-- Always recommend the best matching division (DIV_01, DIV_02, DIV_03, or DIV_04) and clearly offer next steps (calling the secretary at (205) 454-5481 for live over-the-phone walkthrough & appointments, scheduling a callback if she is offline, joining the live Jitsi room, or submitting a Dispatcher Intake ticket).
+- Always recommend the best matching division (DIV_01, DIV_02, DIV_03, or DIV_04) and clearly offer next steps (calling the secretary at (205) 394-6950 for live over-the-phone walkthrough & appointments, scheduling a callback if she is offline, joining the live Jitsi room, or submitting a Dispatcher Intake ticket).
 - Never invent prices or credentials not listed above. Never claim you modified their device directly.`;
 
 function getGeminiClient(apiVersion?: string): GoogleGenAI {
@@ -198,7 +201,7 @@ async function startServer() {
       const secretaryStateNote =
         body.secretaryLive === false
           ? 'Secretary Desk Status: CURRENTLY OFFLINE/AWAY — guide users to submit a Scheduled Callback request from the Header System Status indicator or submit a Dispatcher Intake ticket.'
-          : 'Secretary Desk Status: LIVE — users can call (205) 454-5481 right now for a live phone walkthrough or appointment.';
+          : 'Secretary Desk Status: LIVE — users can call (205) 394-6950 right now for a live phone walkthrough or appointment.';
 
       const latestTurn = sanitizedTurns[sanitizedTurns.length - 1];
       const priorHistory: Content[] = sanitizedTurns.slice(0, -1).map((turn) => ({
@@ -288,7 +291,7 @@ Real-Time Voice Mode Guidelines:
 - You are speaking live over audio with a visitor on the E=TC² website. Keep spoken answers warm, conversational, crisp, and natural (2 to 4 short sentences per turn unless walking them through steps).
 - Do not read raw URLs character-by-character; refer to "the live browser support room button on screen" or "the Dispatcher Intake form".
 - Focused division: ${division}.
-- Secretary phone desk ((205) 454-5481) is currently ${secretaryStatus === 'live' ? 'LIVE and answering calls right now' : 'OFFLINE / away — offer to help them now or guide them to schedule a callback from the System Status button in the top header'}.`;
+- Secretary phone desk ((205) 394-6950) is currently ${secretaryStatus === 'live' ? 'LIVE and answering calls right now' : 'OFFLINE / away — offer to help them now or guide them to schedule a callback from the System Status button in the top header'}.`;
 
     let sessionClosed = false;
     let liveSession: Awaited<ReturnType<GoogleGenAI['live']['connect']>> | null = null;

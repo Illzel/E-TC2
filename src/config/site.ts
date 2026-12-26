@@ -19,8 +19,8 @@ export const SITE_CONFIG: SiteConfig = {
   shortBrand: 'E=TC²',
   serviceAreas: 'Tuscaloosa & Holt, Alabama • Nationwide Remote & Mail-In',
   supportEmail: 'john203995@gmail.com',
-  secretaryPhoneDisplay: '(205) 454-5481',
-  secretaryPhoneHref: 'tel:+12054545481',
+  secretaryPhoneDisplay: '(205) 394-6950',
+  secretaryPhoneHref: 'tel:+12053946950',
   secretaryDeskLabel: 'Live Phone Walkthrough & Appointment Desk',
   instantSupportRoomUrl: 'https://meet.jit.si/ETC2-Live-Support-Desk',
   bookingUrl: '',
@@ -220,6 +220,65 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     ctaLabel: 'Scope AI System',
   },
 ];
+
+export interface MonthlySubscriptionPlan {
+  readonly id: string;
+  readonly kicker: string;
+  readonly title: string;
+  readonly price: string;
+  readonly billingCycle: string;
+  readonly summary: string;
+  readonly divisionCoverage: readonly {
+    readonly divisionId: DivisionId;
+    readonly code: string;
+    readonly label: string;
+    readonly included: string;
+  }[];
+  readonly footnotes: readonly string[];
+  readonly ctaLabel: string;
+}
+
+export const MONTHLY_SUBSCRIPTION_PLAN: MonthlySubscriptionPlan = {
+  id: 'all-access-monthly',
+  kicker: 'Monthly Subscription · All 4 Divisions Included',
+  title: 'All-Access Monthly Membership',
+  price: '$225',
+  billingCycle: 'per month · cancel anytime',
+  summary:
+    'One predictable monthly subscription that unlocks ongoing access across all four E=TC² divisions—remote troubleshooting, bench hardware service, creator short-form edits, and AI workflow engineering.',
+  divisionCoverage: [
+    {
+      divisionId: 'remote',
+      code: 'DIV_01',
+      label: 'Remote Support',
+      included: 'Priority live screen-share sessions, tune-ups, malware cleanup & 1-on-1 guidance',
+    },
+    {
+      divisionId: 'repair',
+      code: 'DIV_02',
+      label: 'Hardware Bench',
+      included: 'Bench diagnostics, thermal maintenance & repair labor covered (parts billed at exact cost)',
+    },
+    {
+      divisionId: 'creator',
+      code: 'DIV_03',
+      label: 'Creator Studio',
+      included: 'Monthly Shorts, Reels & TikTok editing queue with kinetic captions & sound design',
+    },
+    {
+      divisionId: 'ai',
+      code: 'DIV_04',
+      label: 'AI Engineering',
+      included: 'Ongoing AI commercial creatives, prompt/SOP workflow builds & automation tuning',
+    },
+  ],
+  footnotes: [
+    'All four divisions included under one flat $225/mo rate',
+    'Month-to-month billing with zero long-term contracts',
+    'Hardware replacement parts billed separately at exact verified cost',
+  ],
+  ctaLabel: 'Start $225/mo Subscription',
+};
 
 export interface ProcessStep {
   readonly step: string;

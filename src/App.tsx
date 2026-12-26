@@ -24,6 +24,7 @@ export default function App() {
   const [activeRailItem, setActiveRailItem] = useState<'overview' | DivisionId>('overview');
   const [submitted, setSubmitted] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
+  const [subscriptionSignal, setSubscriptionSignal] = useState(0);
   const [connectModalOpen, setConnectModalOpen] = useState(false);
   const [statusModalOpen, setStatusModalOpen] = useState(false);
   const [certsModalOpen, setCertsModalOpen] = useState(false);
@@ -72,6 +73,23 @@ export default function App() {
     setActiveTab(division);
     setActiveRailItem(division);
     setSubmitted(false);
+
+    if (window.innerWidth < 1024) {
+      scrollToElement('intake');
+    } else {
+      requestAnimationFrame(() => {
+        document.getElementById('intake-full-name')?.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function handleSelectSubscription() {
+    if (submitted) {
+      setResetSignal((n) => n + 1);
+    }
+    setConsoleMode('dispatch');
+    setSubmitted(false);
+    setSubscriptionSignal((n) => n + 1);
 
     if (window.innerWidth < 1024) {
       scrollToElement('intake');
@@ -186,7 +204,10 @@ export default function App() {
           onOpenCertifications={handleOpenCertifications}
         />
         <TestimonialCarousel onSelectDivision={handleSelectDivisionAndFocusIntake} />
-        <ProcessAndPricing onSelectDivision={handleSelectDivisionAndFocusIntake} />
+        <ProcessAndPricing
+          onSelectDivision={handleSelectDivisionAndFocusIntake}
+          onSelectSubscription={handleSelectSubscription}
+        />
       </main>
 
       <IntakeSection
@@ -201,6 +222,7 @@ export default function App() {
         submitted={submitted}
         onSubmittedChange={setSubmitted}
         resetSignal={resetSignal}
+        subscriptionSignal={subscriptionSignal}
         onOpenCertifications={() => handleOpenCertifications()}
       />
 

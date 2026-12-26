@@ -2,6 +2,7 @@ import {
   AI_CERTIFICATIONS,
   CREATOR_VIDEO_SAMPLES,
   DIVISIONS,
+  MONTHLY_SUBSCRIPTION_PLAN,
   PRICING_TIERS,
   PROCESS_STEPS,
   SITE_CONFIG,
@@ -57,7 +58,7 @@ export function buildSiteSearchIndex(): readonly SiteSearchItem[] {
       categoryLabel: 'Contact · Phone',
       title: `Secretary Desk · ${SITE_CONFIG.secretaryPhoneDisplay}`,
       subtitle: 'Live over-the-phone walkthroughs & appointment scheduling',
-      keywords: `phone call secretary appointment walkthrough live desk 205 454 5481 2054545481 ${SITE_CONFIG.secretaryPhoneDisplay} ${SITE_CONFIG.operationalHours}`,
+      keywords: `phone call secretary appointment walkthrough live desk 205 394 6950 2053946950 ${SITE_CONFIG.secretaryPhoneDisplay} ${SITE_CONFIG.operationalHours}`,
       action: { type: 'status-modal' },
       featured: true,
     },
@@ -143,6 +144,21 @@ export function buildSiteSearchIndex(): readonly SiteSearchItem[] {
       });
     }
   }
+
+  // Featured All-Access Monthly Subscription ($225/mo — All 4 Divisions)
+  items.push({
+    id: `pricing-${MONTHLY_SUBSCRIPTION_PLAN.id}`,
+    category: 'pricing',
+    categoryLabel: `Subscription · ${MONTHLY_SUBSCRIPTION_PLAN.price}/mo`,
+    title: `${MONTHLY_SUBSCRIPTION_PLAN.title} (${MONTHLY_SUBSCRIPTION_PLAN.price}/mo)`,
+    subtitle: 'All 4 divisions included — Remote Support, Hardware Bench, Creator Studio & AI Engineering',
+    keywords: `subscription monthly membership plan bundle all four 4 divisions 225 $225 per month unlimited retainer remote hardware creator ai ${MONTHLY_SUBSCRIPTION_PLAN.summary}`,
+    action: {
+      type: 'section',
+      sectionId: 'pricing-subscription',
+    },
+    featured: true,
+  });
 
   // Pricing Tiers
   for (const tier of PRICING_TIERS) {
@@ -252,7 +268,7 @@ export function searchSiteIndex(query: string, limit = 8): readonly SiteSearchIt
 
     for (const token of tokens) {
       if (!combined.includes(token)) {
-        // Also check stripped phone digits for queries like "205-454-5481" or "2054545481"
+        // Also check stripped phone digits for queries like "205-394-6950" or "2053946950"
         const combinedDigits = combined.replace(/\D/g, '');
         if (!(digitsOnlyQuery.length >= 3 && combinedDigits.includes(digitsOnlyQuery))) {
           allTokensMatch = false;

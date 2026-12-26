@@ -83,3 +83,24 @@ test('buildFormspreePayload maps AI track metadata into flat record', () => {
   assert.equal(payload['Company Website'], 'https://acme.io');
   assert.equal(payload.division, 'AI Commercials & Corporate AI');
 });
+
+test('monthlySubscription includes $225/mo All-Access plan in mailto and payload', () => {
+  const state = {
+    ...getDefaultFormState('remote'),
+    monthlySubscription: true,
+    fullName: 'Taylor Reid',
+    email: 'taylor@example.com',
+    projectDetails: 'Want monthly coverage across remote support, laptop upkeep, Shorts, and AI.',
+  };
+
+  const href = buildMailtoHref(state, 'john203995@gmail.com', 'ETC2-REM-225000');
+  assert.ok(href.includes('225'));
+  assert.ok(href.includes('All-Access'));
+
+  const payload = buildFormspreePayload(state, 'ETC2-REM-225000');
+  assert.equal(payload.subscriptionPlan, 'All-Access Monthly ($225/mo — All 4 Divisions)');
+  assert.equal(
+    payload['Billing Plan'],
+    'All-Access Monthly Subscription ($225/mo — All 4 Divisions)',
+  );
+});

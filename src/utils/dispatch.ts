@@ -2,6 +2,7 @@ import type { DivisionId } from '../config/site';
 
 export interface IntakeFormState {
   division: DivisionId;
+  monthlySubscription: boolean;
   fullName: string;
   email: string;
   phone: string;
@@ -88,6 +89,7 @@ export const AI_COMPANY_SIZE_OPTIONS = [
 export function getDefaultFormState(division: DivisionId): IntakeFormState {
   return {
     division,
+    monthlySubscription: false,
     fullName: '',
     email: '',
     phone: '',
@@ -173,19 +175,26 @@ export function buildTicketId(division: DivisionId, timestampMs: number = Date.n
 }
 
 export function getTrackSpecificSummary(state: IntakeFormState): Array<{ label: string; value: string }> {
+  const planEntry = state.monthlySubscription
+    ? [{ label: 'Billing Plan', value: 'All-Access Monthly Subscription ($225/mo — All 4 Divisions)' }]
+    : [];
+
   switch (state.division) {
     case 'remote':
       return [
+        ...planEntry,
         { label: 'Device / System', value: state.remoteSystemType },
         { label: 'Session Preference', value: state.remoteSessionPref },
       ];
     case 'repair':
       return [
+        ...planEntry,
         { label: 'Hardware Type', value: state.repairDeviceType },
         { label: 'Fulfillment Track', value: state.repairFulfillment },
       ];
     case 'creator':
       return [
+        ...planEntry,
         { label: 'Content Format', value: state.creatorFormat },
         { label: 'Target Volume', value: state.creatorVolume },
         ...(state.creatorFootageUrl.trim()
@@ -194,6 +203,7 @@ export function getTrackSpecificSummary(state: IntakeFormState): Array<{ label: 
       ];
     case 'ai':
       return [
+        ...planEntry,
         { label: 'AI Implementation Focus', value: state.aiFocus },
         { label: 'Organization Size', value: state.aiCompanySize },
         ...(state.aiWebsiteUrl.trim()
@@ -209,7 +219,8 @@ export function buildMailtoHref(
   ticketId: string,
 ): string {
   const trackName = getDivisionDisplayName(state.division);
-  const subject = `[${ticketId}] ${trackName} Request — ${state.fullName.trim()}`;
+  const planPrefix = state.monthlySubscription ? '$225/mo All-Access Subscription · ' : '';
+  const subject = `[${ticketId}] ${planPrefix}${trackName} Request — ${state.fullName.trim()}`;
 
   const trackLines = getTrackSpecificSummary(state).map(
     (entry) => `${entry.label}: ${entry.value}`,
@@ -218,6 +229,9 @@ export function buildMailtoHref(
   const bodyLines = [
     `Ticket ID: ${ticketId}`,
     `Division: ${trackName}`,
+    ...(state.monthlySubscription
+      ? ['Subscription: All-Access Monthly ($225/mo — All 4 Divisions)']
+      : []),
     `Client Name: ${state.fullName.trim()}`,
     `Client Email: ${state.email.trim()}`,
     ...(state.phone.trim() ? [`Phone: ${state.phone.trim()}`] : []),
@@ -242,6 +256,9 @@ export function buildFormspreePayload(state: IntakeFormState, ticketId: string):
   const payload: Record<string, string> = {
     ticketId,
     division: getDivisionDisplayName(state.division),
+    ...(state.monthlySubscription
+      ? { subscriptionPlan: 'All-Access Monthly ($225/mo — All 4 Divisions)' }
+      : {}),
     fullName: state.fullName.trim(),
     email: state.email.trim(),
     phone: state.phone.trim() || 'Not provided',

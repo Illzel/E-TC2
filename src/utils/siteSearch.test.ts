@@ -10,8 +10,11 @@ test('searchSiteIndex returns curated featured items on empty query', () => {
 });
 
 test('searchSiteIndex finds secretary phone by partial or full number and contact terms', () => {
-  const byDigits = searchSiteIndex('205-454-5481');
+  const byDigits = searchSiteIndex('205-394-6950');
   assert.equal(byDigits[0]?.id, 'contact-secretary-phone');
+
+  const oldDigits = searchSiteIndex('205-454-5481');
+  assert.equal(oldDigits.length, 0);
 
   const byCallback = searchSiteIndex('callback offline');
   assert.ok(byCallback.some((r) => r.id === 'contact-callback'));
@@ -40,6 +43,18 @@ test('searchSiteIndex finds pricing tiers and verified AI certifications by code
   const cert = searchSiteIndex('ZRFTWL3MFHQL');
   assert.equal(cert[0]?.category, 'certification');
   assert.equal(cert[0]?.action.type, 'certification');
+});
+
+test('searchSiteIndex finds the $225/mo all-four-divisions monthly subscription', () => {
+  const byPrice = searchSiteIndex('225 monthly');
+  assert.equal(byPrice[0]?.id, 'pricing-all-access-monthly');
+  assert.equal(byPrice[0]?.action.type, 'section');
+  if (byPrice[0]?.action.type === 'section') {
+    assert.equal(byPrice[0].action.sectionId, 'pricing-subscription');
+  }
+
+  const byPhrase = searchSiteIndex('subscription all four divisions');
+  assert.ok(byPhrase.some((r) => r.id === 'pricing-all-access-monthly'));
 });
 
 test('searchSiteIndex returns empty array when no records match', () => {

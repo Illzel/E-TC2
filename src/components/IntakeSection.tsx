@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Award,
   Bot,
+  Check,
   ClipboardList,
   Cloud,
   ExternalLink,
@@ -11,7 +12,13 @@ import {
   RotateCcw,
   Send,
 } from 'lucide-react';
-import { AI_CERTIFICATIONS, DIVISIONS, type DivisionId, SITE_CONFIG } from '../config/site';
+import {
+  AI_CERTIFICATIONS,
+  DIVISIONS,
+  type DivisionId,
+  MONTHLY_SUBSCRIPTION_PLAN,
+  SITE_CONFIG,
+} from '../config/site';
 import { useFirebase } from '../contexts/FirebaseContext';
 import {
   AI_COMPANY_SIZE_OPTIONS,
@@ -49,6 +56,7 @@ interface IntakeSectionProps {
   submitted: boolean;
   onSubmittedChange: (submitted: boolean) => void;
   resetSignal: number;
+  subscriptionSignal: number;
   onOpenCertifications: () => void;
 }
 
@@ -82,6 +90,7 @@ export function IntakeSection({
   submitted,
   onSubmittedChange,
   resetSignal,
+  subscriptionSignal,
   onOpenCertifications,
 }: IntakeSectionProps) {
   const { user, tickets, saveDispatchTicket } = useFirebase();
@@ -121,6 +130,15 @@ export function IntakeSection({
     setSubmitError('');
     setReceipt(null);
   }, [resetSignal, activeTab, user]);
+
+  useEffect(() => {
+    if (subscriptionSignal === 0) return;
+    setForm((prev) => ({
+      ...prev,
+      monthlySubscription: true,
+    }));
+    setSubmitError('');
+  }, [subscriptionSignal]);
 
   const activeDivision = DIVISIONS.find((d) => d.id === activeTab)!;
 
@@ -209,7 +227,7 @@ export function IntakeSection({
       onSubmittedChange(true);
     } catch {
       setSubmitError(
-        'Unable to dispatch right now. Check your connection or call (205) 454-5481 directly.',
+        `Unable to dispatch right now. Check your connection or call ${SITE_CONFIG.secretaryPhoneDisplay} directly.`,
       );
     } finally {
       setSubmitting(false);
@@ -415,7 +433,9 @@ export function IntakeSection({
                           Ticket Prepared · {receipt.ticketId}
                         </p>
                         <h3 className="mt-1 font-display text-base font-bold text-[#e6edf3] uppercase">
-                          {getDivisionDisplayName(receipt.snapshot.division)} Ready
+                          {receipt.snapshot.monthlySubscription
+                            ? `${MONTHLY_SUBSCRIPTION_PLAN.price}/mo All-Access Request Ready`
+                            : `${getDivisionDisplayName(receipt.snapshot.division)} Ready`}
                         </h3>
                         <p className="mt-1 text-xs leading-relaxed text-[#e6edf3]/80">
                           {receipt.savedToFirestore
@@ -489,6 +509,41 @@ export function IntakeSection({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-2">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={form.monthlySubscription}
+                    data-testid="intake-subscription-toggle"
+                    onClick={() => updateField('monthlySubscription', !form.monthlySubscription)}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-left transition-colors ${
+                      form.monthlySubscription
+                        ? 'border-[#238636] bg-[#238636]/15 text-[#e6edf3]'
+                        : 'border-[#30363d] bg-[#0d1117] text-[#8b949e] hover:border-[#8b949e] hover:text-[#e6edf3]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10.5px] font-semibold text-[#e6edf3]">
+                        All-Access Monthly ·{' '}
+                        <span className="text-[#3fb950] tabular-nums">
+                          {MONTHLY_SUBSCRIPTION_PLAN.price}/mo
+                        </span>
+                      </p>
+                      <p className="text-[10.5px] leading-snug text-[#8b949e]">
+                        Includes all 4 divisions (Remote, Bench, Creator &amp; AI)
+                      </p>
+                    </div>
+                    <span
+                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
+                        form.monthlySubscription
+                          ? 'border-[#3fb950] bg-[#238636] text-white'
+                          : 'border-[#30363d] bg-[#161b22] text-transparent'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <Check className="h-3 w-3" />
+                    </span>
+                  </button>
+
                   <div>
                     <label
                       htmlFor="intake-full-name"
@@ -805,7 +860,11 @@ export function IntakeSection({
                       maxLength={2000}
                       value={form.projectDetails}
                       onChange={(e) => updateField('projectDetails', e.target.value)}
-                      placeholder={PLACEHOLDER_MAP[activeTab]}
+                      placeholder={
+                        form.monthlySubscription
+                          ? 'Tell us which divisions you want to kick off first under the $225/mo All-Access plan...'
+                          : PLACEHOLDER_MAP[activeTab]
+                      }
                       aria-invalid={Boolean(errors.projectDetails)}
                       className={FIELD_CLASS}
                     />
@@ -832,7 +891,11 @@ export function IntakeSection({
                     disabled={submitting}
                     className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#238636] px-4 py-2 font-display text-sm font-medium tracking-wider text-white uppercase transition-colors hover:bg-[#2ea043] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {submitting ? 'Dispatching...' : `Submit ${activeDivision.shortLabel} Request`}
+                    {submitting
+                      ? 'Dispatching...'
+                      : form.monthlySubscription
+                        ? `Request ${MONTHLY_SUBSCRIPTION_PLAN.price}/mo All-Access Plan`
+                        : `Submit ${activeDivision.shortLabel} Request`}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
 

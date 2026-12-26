@@ -259,7 +259,7 @@ export function HeaderSearch({
                 No direct match for “{query.trim()}”
               </p>
               <p className="mt-1 text-[11px] text-[#8b949e]">
-                Try searching “remote”, “MacBook”, “Shorts”, “AI”, or “(205) 454-5481”.
+                Try searching “remote”, “MacBook”, “Shorts”, “AI”, or “(205) 394-6950”.
               </p>
               <button
                 type="button"
